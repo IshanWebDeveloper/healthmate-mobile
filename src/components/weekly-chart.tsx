@@ -107,6 +107,9 @@ export function WeeklyChart({ week, goals }: WeeklyChartProps) {
         >
           {width > 0 && week.length > 0 ? (
             <BarChart
+              // On Android the animated bars keep their first heights when data or
+              // maxValue change, so remount the chart whenever either changes.
+              key={`${metric}-${maxValue}-${data.map((d) => d.value).join(',')}`}
               data={data}
               height={CHART_HEIGHT}
               width={plotWidth}
