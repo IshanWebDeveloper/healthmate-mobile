@@ -24,7 +24,7 @@ export async function seedIfEmpty(db: SQLiteDatabase): Promise<void> {
     for (let daysAgo = SEED_DAYS - 1; daysAgo >= 0; daysAgo--) {
       const date = toISODate(subDays(new Date(), daysAgo));
       const steps = randomBetween(3500, 12500);
-      const calories = randomBetween(1800, 2600);
+      const calories = randomBetween(250, 700);
       const water = randomBetween(1250, 3000);
 
       await db.runAsync('INSERT INTO health_records (date, steps, calories, water) VALUES (?, ?, ?, ?)', [
